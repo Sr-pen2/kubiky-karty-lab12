@@ -43,7 +43,7 @@ img { display: block; max-width: 100%; }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 
 
-.hero { min-height: 570px; display: flex; align-items: flex-start; background: #d7b18a url("../assets/images/hero-game-night.jpg") center / cover no-repeat; }
+.hero { min-height: 570px; display: flex; align-items: flex-start; background: #d7b18a url("../assets/images/hero-game-night.webp") center / cover no-repeat; }
 .hero-content { width: min(490px, 50%); padding: 44px 26px; }
 .hero h1 { margin: 0 0 4px; color: #1e1b24; font-size: clamp(30px, 3.3vw, 43px); font-weight: 900; line-height: 1.12; }
 .hero p { max-width: 450px; margin: 0 0 22px; color: var(--color-text-strong); font-size: 20px; font-weight: 700; line-height: 1.28; }

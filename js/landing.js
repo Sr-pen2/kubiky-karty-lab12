@@ -60,4 +60,27 @@ async function loadWeather() {
   }
 }
 
-loadWeather();
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadWeather();
+  }, { rootMargin: "200px" });
+  observer.observe(weather);
+} else {
+  loadWeather();
+}
+
+// Завантажуємо сторонні iframe тільки після вибору користувача.
+document.querySelectorAll("[data-embed]").forEach(button => {
+  const frame = document.getElementById(button.dataset.embed);
+  if (!frame || !frame.dataset.src) return;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    frame.loading = "eager";
+    frame.src = frame.dataset.src;
+    frame.hidden = false;
+    frame.focus();
+    button.hidden = true;
+  }, { once: true });
+});

@@ -9,45 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/hero-game-night.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/tailwind.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/feedback.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
   <link rel="stylesheet" href="css/media.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: 'var(--color-primary)',
-            'primary-hover': 'var(--color-primary-hover)',
-            dark: 'var(--color-dark)',
-            cream: 'var(--color-cream)',
-            muted: 'var(--color-muted)',
-            focus: 'var(--color-focus)',
-            tag: 'var(--color-tag)',
-            'tag-text': 'var(--color-tag-text)',
-            'card-border': 'var(--color-card-border)'
-          },
-          fontFamily: {
-            sans: ['Nunito Sans', 'Arial', 'sans-serif']
-          },
-          borderRadius: {
-            card: 'var(--radius-card)',
-            large: 'var(--radius-large)'
-          },
-          maxWidth: {
-            content: 'var(--container-width)'
-          },
-          boxShadow: {
-            card: 'var(--shadow-card)'
-          }
-        }
-      }
-    };
-  </script>
   <script src="js/landing.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" defer></script>
@@ -55,6 +23,7 @@
   <script src="js/media.js" defer></script>
   <link rel="stylesheet" href="css/planner.css">
   <script src="js/planner.js" defer></script>
+  <link rel="stylesheet" href="css/lab12.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Рухатися до загального вмісту</a>
@@ -202,7 +171,7 @@
             <li><span class="step-number">3</span><div><strong>Відкривайте нові враження</strong><p>Отримайте бокс із грою та насолоджуйтеся спільним вечором.</p></div></li>
           </ol>
         </div>
-        <img class="about-image" src="assets/images/about-board-game.jpg" alt="Настільна гра, розкладена на столі у затишній кімнаті" loading="lazy">
+        <img class="about-image" src="assets/images/about-board-game.webp" width="770" height="770" alt="Настільна гра, розкладена на столі у затишній кімнаті" loading="lazy">
       </div>
     </section>
 
@@ -221,7 +190,7 @@
                 hover:-translate-y-1 hover:shadow-lg">
 
   <div class="overflow-hidden">
-    <img src="assets/images/game-bunker.jpg"
+    <img src="assets/images/game-bunker.webp" width="633" height="630"
          alt="Настільна гра Бункер у жовтій коробці"
          loading="lazy"
          class="aspect-[3/2] w-full object-cover
@@ -281,9 +250,9 @@
           <h2 id="video-title">Відеоогляд настільної гри Dixit</h2>
           <p>Познайомтеся з грою на асоціації та її доповненнями.</p>
         </div>
-        <!-- YouTube: адаптивний плеєр 16:9 і пряме посилання на відео. -->
-        <iframe class="mx-auto block aspect-video w-full max-w-3xl rounded-xl bg-dark shadow-card"
-                src="https://www.youtube-nocookie.com/embed/kImnhQJo7VU"
+        <button type="button" class="embed-load" data-embed="video-frame" hidden>Завантажити відеоогляд</button>
+        <iframe id="video-frame" hidden class="mx-auto block aspect-video w-full max-w-3xl rounded-xl bg-dark shadow-card"
+                data-src="https://www.youtube-nocookie.com/embed/kImnhQJo7VU"
                 title="Dixit і його доповнення — відеоогляд Ігромаг"
                 loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
                 allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
@@ -299,9 +268,9 @@
         </div>
         <div class="grid items-start gap-6 md:grid-cols-[2fr_1fr]">
           <div class="min-w-0">
-            <!-- Google Maps: демонстраційна точка, ширина обмежена контейнером. -->
-            <iframe class="block aspect-[4/3] w-full rounded-xl bg-white shadow-card md:aspect-video"
-                    src="https://maps.google.com/maps?q=Lviv%20National%20Opera%2C%2028%20Svobody%20Avenue&amp;z=16&amp;output=embed"
+            <button type="button" class="embed-load" data-embed="map-frame" hidden>Завантажити карту</button>
+            <iframe id="map-frame" hidden class="block aspect-[4/3] w-full rounded-xl bg-white shadow-card md:aspect-video"
+                    data-src="https://maps.google.com/maps?q=Lviv%20National%20Opera%2C%2028%20Svobody%20Avenue&amp;z=16&amp;output=embed"
                     title="Карта Google Maps — Львівська опера"
                     loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
                     allowfullscreen></iframe>
@@ -376,14 +345,14 @@
         <h3>Фотогалерея</h3>
         <p class="media-note">Натисніть на фото, щоб відкрити галерею та збільшити зображення.</p>
         <div class="media-gallery">
-          <a href="assets/images/hero-game-night.jpg" data-fancybox="game-night" data-type="image" data-caption="Атмосфера ігрового вечора">
-            <img src="assets/images/hero-game-night.jpg" alt="Атмосфера ігрового вечора" loading="lazy" decoding="async">
+          <a href="assets/images/hero-game-night.webp" data-fancybox="game-night" data-type="image" data-caption="Атмосфера ігрового вечора">
+            <img src="assets/images/hero-game-night.webp" width="1600" height="900" alt="Атмосфера ігрового вечора" loading="lazy" decoding="async">
           </a>
-          <a href="assets/images/about-board-game.jpg" data-fancybox="game-night" data-type="image" data-caption="Компоненти настільної гри">
-            <img src="assets/images/about-board-game.jpg" alt="Компоненти настільної гри на столі" loading="lazy" decoding="async">
+          <a href="assets/images/about-board-game.webp" data-fancybox="game-night" data-type="image" data-caption="Компоненти настільної гри">
+            <img src="assets/images/about-board-game.webp" width="770" height="770" alt="Компоненти настільної гри на столі" loading="lazy" decoding="async">
           </a>
-          <a href="assets/images/game-bunker.jpg" data-fancybox="game-night" data-type="image" data-caption="Настільна гра «Бункер»">
-            <img src="assets/images/game-bunker.jpg" alt="Коробка настільної гри «Бункер»" loading="lazy" decoding="async">
+          <a href="assets/images/game-bunker.webp" data-fancybox="game-night" data-type="image" data-caption="Настільна гра «Бункер»">
+            <img src="assets/images/game-bunker.webp" width="633" height="630" alt="Коробка настільної гри «Бункер»" loading="lazy" decoding="async">
           </a>
         </div>
       </div>
